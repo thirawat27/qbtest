@@ -1,0 +1,12 @@
+  ok    numbers
+  ok    texts
+
+files
+  ok    files > a file and its text
+  ok    files > errors
+        a note under the test
+  skip  skipped (not on this computer)
+failed so far: 0 
+  ok    empty (no checks)
+
+6 tests: 5 passed, 1 skipped (17 checks)

@@ -1,0 +1,17 @@
+' Code to test: money as text, and a price with VAT. In a real program this
+' is your own module or package.
+FUNCTION Baht$ (amount AS DOUBLE)
+    DIM s AS STRING, whole AS STRING, i AS LONG, n AS LONG
+    s = LTRIM$(STR$(INT(ABS(amount) * 100 + 0.5))) ' satang
+    IF LEN(s) < 3 THEN s = STRING$(3 - LEN(s), "0") + s
+    FOR i = LEN(s) - 2 TO 1 STEP -1
+        whole = MID$(s, i, 1) + whole: n = n + 1
+        IF n MOD 3 = 0 AND i > 1 THEN whole = "," + whole
+    NEXT
+    IF amount < 0 THEN whole = "-" + whole
+    Baht$ = whole + "." + RIGHT$(s, 2) + " THB"
+END FUNCTION
+
+FUNCTION WithVat# (price AS DOUBLE)
+    WithVat# = price * 1.07
+END FUNCTION

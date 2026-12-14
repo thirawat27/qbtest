@@ -1,0 +1,35 @@
+  FAIL  (before the first Test)
+        ExpectEqual #1 (before any test): got 1 but wanted 2
+  ok    passes
+  FAIL  numbers
+        ExpectEqual #1 (two and two): got 4 but wanted 5
+        ExpectNear #2: got 0.3 but wanted 0.4 (+/- 0.000001)
+        ExpectBetween #3: got 11 but wanted 1 to 10
+        ExpectNotEqual #4: got 3, which it should not be
+        Expect #5: the condition is false
+        ExpectFalse #6 (flag): the condition is true
+  FAIL  texts
+        ExpectText #1:
+          got    "Hello, Ann\n"
+          wanted "Hello, Ann!"
+          they differ at byte 11
+        ExpectContains #2: "abc" does not contain "x"
+        ExpectStartsWith #3: "abc" does not start with "b"
+        ExpectEndsWith #4: "abc" does not end with "b"
+        ExpectLike #5: "INV-20x6" is not like "INV-####"
+        ExpectNotText #6: got "same", which it should not be
+failed so far:-1 
+  FAIL  files and errors
+        ExpectFile #1: there is no file "no such file"
+        ExpectFileText #2: there is no file "no such file"
+        ExpectError #3: no error, but wanted error 53
+        ExpectError #4: error 6 but wanted error 53
+        Fail #5: by hand
+
+Failed:
+  (before the first Test)
+  numbers
+  texts
+  files and errors
+5 tests: 1 passed, 4 failed (19 checks)
+[exit Some(1)]
