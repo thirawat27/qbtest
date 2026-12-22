@@ -1,0 +1,15 @@
+  ok    cart
+in a test left out: 0 
+in a skipped test: 0 
+  skip  cart later (not ready)
+
+2 tests: 1 passed, 1 skipped (1 check), 1 left out by QBTEST_FILTER=cart
+after TestDone: 0 
+in a test that fails:-1 
+  FAIL  cart fails
+        ExpectEqual #1: got 1 but wanted 2
+
+Failed:
+  cart fails
+3 tests: 1 passed, 1 failed, 1 skipped (2 checks), 1 left out by QBTEST_FILTER=cart
+[exit Some(1)]

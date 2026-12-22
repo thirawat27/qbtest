@@ -1,0 +1,20 @@
+  ok    (before the first Test)
+  ok    conditions
+  ok    patterns
+  FAIL  patterns that do not fit
+        ExpectLike #1: "ก" is not like "??"
+        ExpectLike #2: "" is not like "?"
+        ExpectLike #3: "abc" is not like "ab"
+        ExpectLike #4: "ab" is not like "abc"
+        ExpectLike #5: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" is not like "*a*a*a*a*a*a*a*a*b"
+
+Failed:
+  patterns that do not fit
+4 tests: 3 passed, 1 failed (18 checks)
+failed:-1 
+the variable of the program: []
+TAP version 13
+ok 5 - a file
+ok 6 - issue \#12 \# TODO
+ok 7 - skip \#3 # SKIP later
+1..7

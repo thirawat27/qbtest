@@ -25,7 +25,7 @@ DIM SHARED qtgTests AS LONG, qtgPassed AS LONG, qtgFailed AS LONG, qtgSkipped AS
 DIM SHARED qtgChecks AS LONG, qtgCheckN AS LONG, qtgBad AS LONG, qtgSkip AS STRING
 DIM SHARED qtgLines AS STRING, qtgFailList AS STRING
 DIM SHARED qtgFilter AS STRING, qtgTap AS LONG, qtgTiming AS LONG
-DIM SHARED qtgClock AS DOUBLE, qtgTestClock AS DOUBLE, qtgDone AS LONG
+DIM SHARED qtgClock AS DOUBLE, qtgTestClock AS DOUBLE
 qtgTiming = -1
 
 '-------------------------------------------------------------------------------
@@ -37,7 +37,8 @@ qtgTiming = -1
 SUB Test (title AS STRING)
     qtBegin
     qtEnd
-    qtgName = title: qtgBad = 0: qtgCheckN = 0: qtgSkip = "": qtgLines = ""
+    qtReset
+    qtgName = title
     IF qtgGroup <> "" THEN qtgName = qtgGroup + " > " + title
     qtgCounted = -1
     IF qtgFilter <> "" THEN
@@ -79,15 +80,15 @@ SUB TestDone (OPTIONAL keepRunning AS LONG = 0)
         IF qtgHidden THEN s = s + ", " + qtN$(qtgHidden) + " left out by QBTEST_FILTER=" + qtgFilter
         PRINT s
     END IF
-    qtgDone = -1
     IF keepRunning THEN EXIT SUB
     IF qtgFailed THEN SYSTEM 1
     SYSTEM 0
 END SUB
 
-' -1 when a test failed so far.
+' -1 when a test failed so far (not one that is skipped or left out by the
+' filter).
 FUNCTION TestsFailed%
-    TestsFailed% = (qtgFailed > 0 OR qtgBad > 0)
+    TestsFailed% = (qtgFailed > 0 OR (qtgBad > 0 AND qtgCounted <> 0 AND qtgSkip = ""))
 END FUNCTION
 
 ' No times in what TestDone prints (on is the default: TestTiming -1). For
@@ -119,16 +120,17 @@ END SUB
 '-------------------------------------------------------------------------------
 
 ' Passes when condition is true (not 0).
-SUB Expect (condition AS LONG, OPTIONAL what AS STRING = "")
+SUB Expect (condition AS DOUBLE, OPTIONAL what AS STRING = "")
     IF condition THEN qtPass ELSE qtFail "Expect", what, "the condition is false"
 END SUB
 
 ' Passes when condition is false (0).
-SUB ExpectFalse (condition AS LONG, OPTIONAL what AS STRING = "")
+SUB ExpectFalse (condition AS DOUBLE, OPTIONAL what AS STRING = "")
     IF condition = 0 THEN qtPass ELSE qtFail "ExpectFalse", what, "the condition is true"
 END SUB
 
-' Passes when the numbers are equal.
+' Passes when the numbers are equal. They are compared as DOUBLE: _INTEGER64
+' values above 2^53 are rounded first (compare those with Expect a = b).
 SUB ExpectEqual (got AS DOUBLE, want AS DOUBLE, OPTIONAL what AS STRING = "")
     IF got = want THEN qtPass ELSE qtFail "ExpectEqual", what, "got " + qtNum$(got) + " but wanted " + qtNum$(want)
 END SUB
@@ -192,20 +194,20 @@ END SUB
 ' Passes when text is like pattern: ? is any one character, * any number of
 ' them, # a digit (LIKE in Visual Basic, without [ ]).
 SUB ExpectLike (text AS STRING, pattern AS STRING, OPTIONAL what AS STRING = "")
-    IF qtLike(text, 1, pattern, 1) THEN qtPass ELSE qtFail "ExpectLike", what, qtShow$(text) + " is not like " + qtShow$(pattern)
+    IF qtLike(text, pattern) THEN qtPass ELSE qtFail "ExpectLike", what, qtShow$(text) + " is not like " + qtShow$(pattern)
 END SUB
 
 ' Passes when the file holds exactly text.
 SUB ExpectFileText (file AS STRING, want AS STRING, OPTIONAL what AS STRING = "")
-    DIM f AS LONG, got AS STRING
+    DIM f AS LONG, got AS STRING, label AS STRING
     IF NOT _FILEEXISTS(file) THEN qtFail "ExpectFileText", what, "there is no file " + qtShow$(file): EXIT SUB
     f = FREEFILE
     OPEN file FOR BINARY AS #f
     got = SPACE$(LOF(f))
     GET #f, , got
     CLOSE #f
-    IF what = "" THEN what = file
-    ExpectText got, want, what
+    label = what: IF label = "" THEN label = file
+    ExpectText got, want, label
 END SUB
 
 ' Passes when the file is there.
@@ -264,17 +266,17 @@ SUB qtEnd
     IF qtgName = "" THEN EXIT SUB
     IF NOT qtgCounted THEN
         qtgHidden = qtgHidden + 1
-        qtgName = "": EXIT SUB
+        qtReset: EXIT SUB
     END IF
     qtgTests = qtgTests + 1
     IF qtgSkip <> "" THEN
         qtgSkipped = qtgSkipped + 1
         IF qtgTap THEN
-            PRINT "ok " + qtN$(qtgTests) + " - " + qtgName + " # SKIP " + qtgSkip
+            PRINT "ok " + qtN$(qtgTests) + " - " + qtTapName$(qtgName) + " # SKIP " + qtgSkip
         ELSE
             PRINT "  skip  " + qtgName + " (" + qtgSkip + ")"
         END IF
-        qtgName = "": EXIT SUB
+        qtReset: EXIT SUB
     END IF
     qtgChecks = qtgChecks + qtgCheckN
     IF qtgBad THEN
@@ -288,7 +290,7 @@ SUB qtEnd
     IF qtgTap THEN
         s = "ok "
         IF qtgBad THEN s = "not ok "
-        PRINT s + qtN$(qtgTests) + " - " + qtgName
+        PRINT s + qtN$(qtgTests) + " - " + qtTapName$(qtgName)
         IF qtgLines <> "" THEN PRINT qtTapLines$(qtgLines);
     ELSE
         s = "  " + LEFT$(mark + "    ", 6) + qtgName
@@ -300,21 +302,31 @@ SUB qtEnd
         PRINT s
         PRINT qtgLines;
     END IF
-    qtgName = ""
+    qtReset
+END SUB
+
+' No test is being run.
+SUB qtReset
+    qtgName = "": qtgBad = 0: qtgCheckN = 0: qtgSkip = "": qtgLines = ""
+END SUB
+
+' A check outside a test gets one of its own.
+SUB qtOpen
+    IF qtgName <> "" THEN EXIT SUB
+    qtBegin
+    qtgName = "(before the first Test)": qtgCounted = -1: qtgTestClock = TIMER(.001)
 END SUB
 
 SUB qtPass
+    qtOpen
     qtgCheckN = qtgCheckN + 1
 END SUB
 
 ' A check failed: what kind, the words of the program, why.
 SUB qtFail (kind AS STRING, what AS STRING, why AS STRING)
     DIM head AS STRING, p AS LONG, q AS LONG
+    qtOpen
     qtgCheckN = qtgCheckN + 1
-    IF qtgName = "" THEN
-        qtBegin
-        qtgName = "(before the first Test)": qtgCounted = -1: qtgTestClock = TIMER(.001)
-    END IF
     qtgBad = qtgBad + 1
     head = kind + " #" + qtN$(qtgCheckN)
     IF what <> "" THEN head = head + " (" + what + ")"
@@ -328,6 +340,16 @@ SUB qtFail (kind AS STRING, what AS STRING, why AS STRING)
         p = q + 1
     LOOP
 END SUB
+
+' A name in TAP, where # would start a directive (# TODO, # SKIP).
+FUNCTION qtTapName$ (title AS STRING)
+    DIM r AS STRING, i AS LONG
+    FOR i = 1 TO LEN(title)
+        IF MID$(title, i, 1) = "#" THEN r = r + "\"
+        r = r + MID$(title, i, 1)
+    NEXT
+    qtTapName$ = r
+END FUNCTION
 
 ' Lines of a failed test as TAP comments.
 FUNCTION qtTapLines$ (lines AS STRING)
@@ -358,26 +380,48 @@ FUNCTION qtShow$ (text AS STRING)
     qtShow$ = CHR$(34) + r + CHR$(34)
 END FUNCTION
 
-' -1 when text from ti on is like pattern from pi on.
-FUNCTION qtLike% (text AS STRING, ti AS LONG, pattern AS STRING, pi AS LONG)
-    DIM c AS STRING, k AS LONG
+' -1 when text is like pattern. After a part that does not fit, only the last
+' * takes one more character: earlier ones never need to.
+FUNCTION qtLike% (text AS STRING, pattern AS STRING)
+    DIM ti AS LONG, pi AS LONG, star AS LONG, from AS LONG, c AS STRING, ok AS LONG
     qtLike% = 0
-    IF pi > LEN(pattern) THEN qtLike% = (ti > LEN(text)): EXIT FUNCTION
-    c = MID$(pattern, pi, 1)
-    IF c = "*" THEN
-        FOR k = ti TO LEN(text) + 1
-            IF qtLike(text, k, pattern, pi + 1) THEN qtLike% = -1: EXIT FUNCTION
-        NEXT
-        EXIT FUNCTION
-    END IF
-    IF ti > LEN(text) THEN EXIT FUNCTION
-    IF c = "?" THEN
-        qtLike% = qtLike(text, ti + 1, pattern, pi + 1)
-    ELSEIF c = "#" THEN
-        IF INSTR("0123456789", MID$(text, ti, 1)) THEN qtLike% = qtLike(text, ti + 1, pattern, pi + 1)
-    ELSEIF c = MID$(text, ti, 1) THEN
-        qtLike% = qtLike(text, ti + 1, pattern, pi + 1)
-    END IF
+    ti = 1: pi = 1
+    DO WHILE ti <= LEN(text)
+        c = MID$(pattern, pi, 1)
+        ok = 0
+        IF c = "*" THEN
+            star = pi: from = ti: pi = pi + 1: ok = -1
+        ELSEIF c = "?" THEN
+            ti = ti + qtCharLen(text, ti): pi = pi + 1: ok = -1
+        ELSEIF c = "#" THEN
+            IF INSTR("0123456789", MID$(text, ti, 1)) THEN ti = ti + 1: pi = pi + 1: ok = -1
+        ELSEIF c = MID$(text, ti, 1) THEN
+            ti = ti + 1: pi = pi + 1: ok = -1
+        END IF
+        IF NOT ok THEN
+            IF star = 0 THEN EXIT FUNCTION
+            from = from + qtCharLen(text, from): ti = from: pi = star + 1
+        END IF
+    LOOP
+    DO WHILE MID$(pattern, pi, 1) = "*": pi = pi + 1: LOOP
+    qtLike% = (pi > LEN(pattern))
+END FUNCTION
+
+' The bytes of the UTF-8 character at i (1 for a byte that is not UTF-8).
+FUNCTION qtCharLen& (text AS STRING, i AS LONG)
+    DIM n AS LONG, k AS LONG
+    qtCharLen& = 1
+    SELECT CASE ASC(text, i)
+        CASE &HC0 TO &HDF: n = 2
+        CASE &HE0 TO &HEF: n = 3
+        CASE &HF0 TO &HF7: n = 4
+        CASE ELSE: EXIT FUNCTION
+    END SELECT
+    IF i + n - 1 > LEN(text) THEN EXIT FUNCTION
+    FOR k = 1 TO n - 1
+        IF (ASC(text, i + k) AND &HC0) <> &H80 THEN EXIT FUNCTION
+    NEXT
+    qtCharLen& = n
 END FUNCTION
 
 FUNCTION qtN$ (n AS DOUBLE)
