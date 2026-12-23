@@ -11,7 +11,7 @@ the module's own and may change.
 | `TestGroup title$` | a heading; the tests after it are called `title > name`. `TestGroup ""` ends it |
 | `TestDone [keepRunning]` | ends the last test, prints the summary, and ends the program with exit code 1 when a test failed, else 0. With `keepRunning` -1 the program goes on |
 | `Skip reason$` | the test being run neither passes nor fails; its checks are not counted |
-| `Note text$` | a line under the test |
+| `Note text$` | a line under the test; outside a test it is printed at once |
 | `TestsFailed` | -1 when a test, or the one being run, failed; tests that are skipped or left out by the filter do not count |
 
 A check before the first `Test` belongs to a test called `(before the first Test)`. A test with

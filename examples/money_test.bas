@@ -22,6 +22,7 @@ Test "adds seven per cent"
 
 TestGroup ""
 Test "a missing file is error 53"
+    e = 0
     TRY
         OPEN "no such file.txt" FOR INPUT AS #1
     CATCH e

@@ -24,7 +24,8 @@ TestDone
 
 `Test` starts a test, and the checks after it belong to it until the next `Test`. `TestDone`
 prints the result and ends the program with exit code 1 when a test failed, or 0 when all
-passed:
+passed. Do not leave it out: without it the exit code is 0 even when a test failed, and the last
+test is not shown:
 
 ```text
   ok    adds two numbers
@@ -85,12 +86,15 @@ A runtime error stops a QBNex program. To test that code raises one, catch it wi
 
 ```basic
 Test "a missing file is error 53"
+    e = 0
     TRY
         OPEN "nothing.txt" FOR INPUT AS #1
     CATCH e
     END TRY
     ExpectError e, 53
 ```
+
+`e = 0` matters: when there is no error, `e` keeps the number of the error before.
 
 ## More
 

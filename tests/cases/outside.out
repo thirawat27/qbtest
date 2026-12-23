@@ -1,0 +1,25 @@
+        a note before the tests
+  ok    (no name)
+in a skipped test: 0 
+  skip  no reason
+
+Sums
+        a note under the heading
+  FAIL  Sums > nearly
+        ExpectEqual #1: got 0.3 but wanted 0.3 (they differ by 5.551115123125783D-17; see ExpectNear)
+
+Failed:
+  Sums > nearly
+3 tests: 1 passed, 1 failed, 1 skipped (2 checks)
+
+Failed:
+  Sums > nearly
+3 tests: 1 passed, 1 failed, 1 skipped (2 checks), 1 left out by QBTEST_FILTER=cart
+TAP version 13
+# a note in TAP
+not ok 4 - C:\\\# TODO
+# ExpectEqual #1: got 1 but wanted 2
+ok 5 - two lines
+ok 6 - skip # SKIP not ok 9
+ok 7 - skip again # SKIP
+1..7

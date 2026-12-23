@@ -22,7 +22,7 @@
 
 DIM SHARED qtgStarted AS LONG, qtgName AS STRING, qtgGroup AS STRING, qtgCounted AS LONG
 DIM SHARED qtgTests AS LONG, qtgPassed AS LONG, qtgFailed AS LONG, qtgSkipped AS LONG, qtgHidden AS LONG
-DIM SHARED qtgChecks AS LONG, qtgCheckN AS LONG, qtgBad AS LONG, qtgSkip AS STRING
+DIM SHARED qtgChecks AS LONG, qtgCheckN AS LONG, qtgBad AS LONG, qtgSkip AS STRING, qtgSkipIt AS LONG
 DIM SHARED qtgLines AS STRING, qtgFailList AS STRING
 DIM SHARED qtgFilter AS STRING, qtgTap AS LONG, qtgTiming AS LONG
 DIM SHARED qtgClock AS DOUBLE, qtgTestClock AS DOUBLE
@@ -39,12 +39,9 @@ SUB Test (title AS STRING)
     qtEnd
     qtReset
     qtgName = title
-    IF qtgGroup <> "" THEN qtgName = qtgGroup + " > " + title
-    qtgCounted = -1
-    IF qtgFilter <> "" THEN
-        IF INSTR(LCASE$(qtgName), LCASE$(qtgFilter)) = 0 THEN qtgCounted = 0
-    END IF
-    qtgTestClock = TIMER(.001)
+    IF title = "" THEN qtgName = "(no name)"
+    IF qtgGroup <> "" THEN qtgName = qtgGroup + " > " + qtgName
+    qtStart
 END SUB
 
 ' A heading for the tests after it; their names start with it ("Cart > adds").
@@ -88,7 +85,7 @@ END SUB
 ' -1 when a test failed so far (not one that is skipped or left out by the
 ' filter).
 FUNCTION TestsFailed%
-    TestsFailed% = (qtgFailed > 0 OR (qtgBad > 0 AND qtgCounted <> 0 AND qtgSkip = ""))
+    TestsFailed% = (qtgFailed > 0 OR (qtgBad > 0 AND qtgCounted <> 0 AND qtgSkipIt = 0))
 END FUNCTION
 
 ' No times in what TestDone prints (on is the default: TestTiming -1). For
@@ -132,7 +129,11 @@ END SUB
 ' Passes when the numbers are equal. They are compared as DOUBLE: _INTEGER64
 ' values above 2^53 are rounded first (compare those with Expect a = b).
 SUB ExpectEqual (got AS DOUBLE, want AS DOUBLE, OPTIONAL what AS STRING = "")
-    IF got = want THEN qtPass ELSE qtFail "ExpectEqual", what, "got " + qtNum$(got) + " but wanted " + qtNum$(want)
+    DIM why AS STRING
+    IF got = want THEN qtPass: EXIT SUB
+    why = "got " + qtNum$(got) + " but wanted " + qtNum$(want)
+    IF qtNum$(got) = qtNum$(want) THEN why = why + " (they differ by " + qtNum$(got - want) + "; see ExpectNear)"
+    qtFail "ExpectEqual", what, why
 END SUB
 
 ' Passes when the numbers are not equal.
@@ -216,6 +217,7 @@ SUB ExpectFile (file AS STRING, OPTIONAL what AS STRING = "")
 END SUB
 
 ' Passes when errorCode is want: for the error number that CATCH gave.
+'   e = 0 ' without an error e keeps what it was
 '   TRY: OPEN "nothing.txt" FOR INPUT AS #1: CATCH e: END TRY
 '   ExpectError e, 53
 SUB ExpectError (errorCode AS LONG, want AS LONG, OPTIONAL what AS STRING = "")
@@ -236,11 +238,16 @@ END SUB
 ' Leaves the test out with reason: it neither passes nor fails, and its
 ' checks are not counted.
 SUB Skip (reason AS STRING)
-    IF qtgName <> "" THEN qtgSkip = reason
+    IF qtgName <> "" THEN qtgSkip = reason: qtgSkipIt = -1
 END SUB
 
-' A line printed under the test.
+' A line printed under the test; outside a test it is printed at once.
 SUB Note (message AS STRING)
+    IF qtgName = "" THEN
+        qtBegin
+        IF qtgTap THEN PRINT qtTapLines$(message); ELSE PRINT "        " + message
+        EXIT SUB
+    END IF
     qtgLines = qtgLines + "        " + message + CHR$(10)
 END SUB
 
@@ -269,12 +276,14 @@ SUB qtEnd
         qtReset: EXIT SUB
     END IF
     qtgTests = qtgTests + 1
-    IF qtgSkip <> "" THEN
+    IF qtgSkipIt THEN
         qtgSkipped = qtgSkipped + 1
         IF qtgTap THEN
-            PRINT "ok " + qtN$(qtgTests) + " - " + qtTapName$(qtgName) + " # SKIP " + qtgSkip
+            PRINT "ok " + qtN$(qtgTests) + " - " + qtTapName$(qtgName) + RTRIM$(" # SKIP " + qtOneLine$(qtgSkip))
         ELSE
-            PRINT "  skip  " + qtgName + " (" + qtgSkip + ")"
+            s = "  skip  " + qtgName
+            IF qtgSkip <> "" THEN s = s + " (" + qtgSkip + ")"
+            PRINT s
         END IF
         qtReset: EXIT SUB
     END IF
@@ -307,14 +316,24 @@ END SUB
 
 ' No test is being run.
 SUB qtReset
-    qtgName = "": qtgBad = 0: qtgCheckN = 0: qtgSkip = "": qtgLines = ""
+    qtgName = "": qtgBad = 0: qtgCheckN = 0: qtgSkip = "": qtgSkipIt = 0: qtgLines = ""
+END SUB
+
+' Whether the filter wants the test that starts now, and its clock.
+SUB qtStart
+    qtgCounted = -1
+    IF qtgFilter <> "" THEN
+        IF INSTR(LCASE$(qtgName), LCASE$(qtgFilter)) = 0 THEN qtgCounted = 0
+    END IF
+    qtgTestClock = TIMER(.001)
 END SUB
 
 ' A check outside a test gets one of its own.
 SUB qtOpen
     IF qtgName <> "" THEN EXIT SUB
     qtBegin
-    qtgName = "(before the first Test)": qtgCounted = -1: qtgTestClock = TIMER(.001)
+    qtgName = "(before the first Test)"
+    qtStart
 END SUB
 
 SUB qtPass
@@ -341,14 +360,27 @@ SUB qtFail (kind AS STRING, what AS STRING, why AS STRING)
     LOOP
 END SUB
 
-' A name in TAP, where # would start a directive (# TODO, # SKIP).
+' A name in TAP, where # would start a directive (# TODO, # SKIP) and \ keeps
+' the character after it as it is.
 FUNCTION qtTapName$ (title AS STRING)
-    DIM r AS STRING, i AS LONG
-    FOR i = 1 TO LEN(title)
-        IF MID$(title, i, 1) = "#" THEN r = r + "\"
-        r = r + MID$(title, i, 1)
+    DIM r AS STRING, s AS STRING, i AS LONG
+    s = qtOneLine$(title)
+    FOR i = 1 TO LEN(s)
+        IF INSTR("#\", MID$(s, i, 1)) THEN r = r + "\"
+        r = r + MID$(s, i, 1)
     NEXT
     qtTapName$ = r
+END FUNCTION
+
+' text with a space for each line end: a new line would be a result of its own.
+FUNCTION qtOneLine$ (text AS STRING)
+    DIM r AS STRING, i AS LONG, c AS STRING
+    FOR i = 1 TO LEN(text)
+        c = MID$(text, i, 1)
+        IF c = CHR$(10) OR (c = CHR$(13) AND MID$(text, i + 1, 1) <> CHR$(10)) THEN c = " "
+        IF c <> CHR$(13) THEN r = r + c
+    NEXT
+    qtOneLine$ = r
 END FUNCTION
 
 ' Lines of a failed test as TAP comments.
