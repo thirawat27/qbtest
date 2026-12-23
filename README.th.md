@@ -45,6 +45,23 @@ qbit install qbtest          # จากทะเบียนกลาง
 qbit install ./qbtest        # หรือจากสำเนาของ repo นี้
 ```
 
+## Showcase
+
+ผลที่ [`money_test`](examples/money_test.bas) พิมพ์ออกมา:
+
+```text
+Baht
+  ok    Baht > writes thousands with commas
+  ok    Baht > rounds to satang
+  ok    Baht > keeps the minus sign
+
+VAT
+  ok    VAT > adds seven per cent
+  ok    a missing file is error 53
+
+5 tests: 5 passed (9 checks, 0 s)
+```
+
 ## ตัวอย่าง
 
 [examples/money_test.bas](examples/money_test.bas) ทดสอบฟังก์ชันใน [examples/money.bm](examples/money.bm)

@@ -47,6 +47,23 @@ qbit install qbtest          # from the registry
 qbit install ./qbtest        # or from a copy of this repository
 ```
 
+## Showcase
+
+What [`money_test`](examples/money_test.bas) prints:
+
+```text
+Baht
+  ok    Baht > writes thousands with commas
+  ok    Baht > rounds to satang
+  ok    Baht > keeps the minus sign
+
+VAT
+  ok    VAT > adds seven per cent
+  ok    a missing file is error 53
+
+5 tests: 5 passed (9 checks, 0 s)
+```
+
 ## Example
 
 [examples/money_test.bas](examples/money_test.bas) tests the functions of

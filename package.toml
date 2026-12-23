@@ -1,12 +1,12 @@
 [package]
 name = "qbtest"
-version = "0.1.0"
+version = "0.1.1"
 description = "Unit tests for QBNex programs and packages as plain BASIC statements: checks for numbers, text, files and errors, a summary, exit codes for CI, and TAP output"
 license = "MIT"
 repository = "https://github.com/thirawat27/qbtest"
 homepage = "https://github.com/thirawat27/qbtest"
 keywords = ["test", "testing", "unit-test", "tap", "ci"]
-qbnex = ">=2.3.2"
+qbnex = ">=2.6.2"
 abi = 1
 
 [modules]
