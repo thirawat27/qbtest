@@ -1,0 +1,39 @@
+  ok    files
+  ok    they are removed
+  ok    a folder of its own
+  FAIL  names that would leave the folder
+        TestFile #1: "../up.txt" is not a name inside the test's folder
+        TestFile #2: "" is not a name inside the test's folder
+        TestFile #3: "a//b" is not a name inside the test's folder
+        TestFile #4: "C:\\x.txt" is not a name inside the test's folder
+  ok    folders that are the same
+  FAIL  folders that differ
+        ExpectSameFolder #1 (the copy):
+          3 differences between "other" and "ข"
+          not the same: "a.txt"
+          only in the second: "b/ค.txt"
+          only in the first: "zz/"
+        ExpectSameFolder #2: cannot read the folder "nowhere"
+  FAIL  files that differ
+        ExpectSameFile #1:
+          "mine.txt" has 4 bytes, "ข/a.txt" has 1
+          they differ at byte 1: got "one\n" but wanted "x"
+        ExpectSameFile #2: cannot read the file "nothing"
+        ExpectNoFile #3: there is a file "mine.txt"
+        ExpectNoFile #4: there is a folder "ข"
+        ExpectFolder #5: there is no folder "mine.txt"
+        ExpectNoFolder #6: there is a folder "ข"
+
+Failed:
+  names that would leave the folder
+  folders that differ
+  files that differ
+7 tests: 4 passed, 3 failed (28 checks)
+left behind: 0 
+
+Failed:
+  names that would leave the folder
+  folders that differ
+  files that differ
+7 tests: 4 passed, 3 failed (28 checks)
+[exit Some(1)]

@@ -1,0 +1,21 @@
+  ok    matches
+  FAIL  fails
+        ExpectMatch #1 (year first): "25/12/2026" does not match "^\\d{4}"
+        ExpectNoMatch #2 (digits): "abc 12" matches "\\d+" at byte 5: "12"
+        ExpectNoMatch #3: "abc" matches "x*" at byte 1: ""
+        ExpectMatch #4 with a bad pattern:
+          the pattern "(" is wrong: regex parse error:
+              (
+              ^
+          error: unclosed group
+        ExpectNoMatch #5 with a bad pattern:
+          the pattern "(" is wrong: regex parse error:
+              (
+              ^
+          error: unclosed group
+  ok    after a bad pattern
+
+Failed:
+  fails
+3 tests: 2 passed, 1 failed (11 checks)
+[exit Some(1)]

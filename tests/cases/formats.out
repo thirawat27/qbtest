@@ -1,0 +1,85 @@
+  FAIL  Cart > bad: 50%, ข้าว
+        ExpectText #1:
+          got    "a%b\n"
+          wanted "a"
+          they differ at byte 2
+        ExpectEqual #2: got 1 but wanted 2
+
+Failed:
+  Cart > bad: 50%, ข้าว
+4 tests: 1 passed, 1 failed, 1 skipped, 1 to do (4 checks)
+
+Cart
+  ok    Cart > good
+        a note
+  FAIL  Cart > bad: 50%, ข้าว
+        ExpectText #1:
+          got    "a%b\n"
+          wanted "a"
+          they differ at byte 2
+        ExpectEqual #2: got 1 but wanted 2
+::error title=Cart > bad%3A 50%25%2C ข้าว::ExpectText #1:%0A  got    "a%25b\n"%0A  wanted "a"%0A  they differ at byte 2%0AExpectEqual #2: got 1 but wanted 2
+  skip  Cart > left (no # reason)
+  todo  Cart > later (issue #1)
+        Fail #1: yet
+
+Failed:
+  Cart > bad: 50%, ข้าว
+  Cart > bad: 50%, ข้าว
+8 tests: 2 passed, 2 failed, 2 skipped, 2 to do (8 checks)
+
+Cart
+  [32mok    [0mCart > good
+        a note
+  [31mFAIL  [0mCart > bad: 50%, ข้าว
+        ExpectText #1:
+          got    "a%b\n"
+          wanted "a"
+          they differ at byte 2
+        ExpectEqual #2: got 1 but wanted 2
+  [33mskip  [0mCart > left (no # reason)
+  [33mtodo  [0mCart > later (issue #1)
+        Fail #1: yet
+
+Failed:
+  Cart > bad: 50%, ข้าว
+  Cart > bad: 50%, ข้าว
+  Cart > bad: 50%, ข้าว
+[31m12 tests: 3 passed, 3 failed, 3 skipped, 3 to do (12 checks)[0m
+  ok    no colour
+
+Failed:
+  Cart > bad: 50%, ข้าว
+  Cart > bad: 50%, ข้าว
+  Cart > bad: 50%, ข้าว
+13 tests: 4 passed, 3 failed, 3 skipped, 3 to do (13 checks)
+TAP version 13
+ok 14 - Cart > good
+# a note
+not ok 15 - Cart > bad: 50%, ข้าว
+# ExpectText #1:
+# got    "a%b\n"
+# wanted "a"
+# they differ at byte 2
+# ExpectEqual #2: got 1 but wanted 2
+ok 16 - Cart > left # SKIP no # reason
+not ok 17 - Cart > later # TODO issue #1
+# Fail #1: yet
+1..17
+  ok    goes on
+a try
+a try
+  FAIL  stops after the last try
+        Fail #1: broken
+        failed on all 2 tries; this is the last
+
+Stopped at the first failure.
+
+Failed:
+  Cart > bad: 50%, ข้าว
+  Cart > bad: 50%, ข้าว
+  Cart > bad: 50%, ข้าว
+  Cart > bad: 50%, ข้าว
+  stops after the last try
+19 tests: 6 passed, 5 failed, 4 skipped, 4 to do (19 checks)
+[exit Some(1)]

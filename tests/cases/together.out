@@ -1,0 +1,10 @@
+  ok    siamtext: 2028-02-29 as long
+  ok    siamtext: 2026-12-14 as short
+  ok    siamtext: 2027-02-29 as long
+  ok    siamtext: today is the day of TestClock
+  ok    clockwork: a job of tomorrow
+  ok    clockwork: a rule that is wrong
+  ok    codemark: a check digit makes an EAN valid
+  ok    codemark: the PNG and SVG of a PromptPay code
+
+8 tests: 8 passed (66 checks)

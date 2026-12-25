@@ -1,0 +1,77 @@
+  ok    the same
+  FAIL  not the same
+        ExpectJson #1:
+          user.age: got 41 but wanted 42
+          2 values differ; this is the first
+        ExpectJson #2: b: got nothing but wanted null
+        ExpectJson #3: b: got null but wanted nothing there
+        ExpectJson #4: a: got "1" but wanted 1
+        ExpectJson #5: the whole value: got an array but wanted an object
+        ExpectJson #6:
+          [0]: got 1 but wanted 2
+          2 values differ; this is the first
+        ExpectJson #7: ["a.b"]: got 1 but wanted 2
+        ExpectJson #8: the whole value: got 12345678901234567890 but wanted 12345678901234567891
+        ExpectJson #9: the whole value: got "ก" but wanted "ข"
+  FAIL  not JSON
+        ExpectJson #1:
+          it is not JSON: a value must be here (at byte 1)
+          got ""
+        ExpectJson #2:
+          it is not JSON: a name in quotes must be here (at byte 9)
+          got "{"a": 1,}"
+        ExpectJson #3:
+          it is not JSON: a , or ] must be here (at byte 4)
+          got "[1 2]"
+        ExpectJson #4:
+          it is not JSON: a , or ] must be here (at byte 6)
+          got "[1, 2"
+        ExpectJson #5:
+          it is not JSON: a value must be here (at byte 1)
+          got "01"
+        ExpectJson #6:
+          it is not JSON: a value must be here (at byte 1)
+          got "1."
+        ExpectJson #7:
+          it is not JSON: a value must be here (at byte 1)
+          got ".5"
+        ExpectJson #8:
+          it is not JSON: a value must be here (at byte 1)
+          got "+1"
+        ExpectJson #9:
+          it is not JSON: a value must be here (at byte 1)
+          got "1d3"
+        ExpectJson #10:
+          it is not JSON: a value must be here (at byte 1)
+          got "tru"
+        ExpectJson #11:
+          it is not JSON: a text has no quote at its end (at byte 5)
+          got ""abc"
+        ExpectJson #12:
+          it is not JSON: there is no escape \q (at byte 2)
+          got ""\\q""
+        ExpectJson #13:
+          it is not JSON: \u needs 4 hex digits (at byte 2)
+          got ""\\u12g4""
+        ExpectJson #14:
+          it is not JSON: a control character in a text must be written as \u000A (at byte 3)
+          got ""a\n""
+        ExpectJson #15:
+          it is not JSON: a name in quotes must be here (at byte 2)
+          got "{a: 1}"
+        ExpectJson #16:
+          it is not JSON: a : must be here (at byte 6)
+          got "{"a" 1}"
+        ExpectJson #17:
+          it is not JSON: there is more after the value (at byte 3)
+          got "1 1"
+        ExpectJson #18: the wanted text is not JSON: a , or ] must be here (at byte 3)
+        ExpectJson #19 (deep):
+          it is not JSON: it is nested more than 500 deep (at byte 502)
+          got "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[["... (600 bytes)
+
+Failed:
+  not the same
+  not JSON
+3 tests: 1 passed, 2 failed (35 checks)
+[exit Some(1)]

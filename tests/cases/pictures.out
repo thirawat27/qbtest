@@ -1,0 +1,46 @@
+  ok    the same
+  ok    a palette
+  FAIL  tolerance
+        ExpectImage #2:
+          1 of 100 pixels differ, by up to 3 (2 is allowed)
+          the first is at (3, 1):
+          got    red 0, green 0, blue 255
+          wanted red 3, green 0, blue 255
+  FAIL  a picture of the difference
+        ExpectImage #1:
+          2 of 100 pixels differ, by up to 155
+          the first is at (3, 1):
+          got    red 0, green 0, blue 255
+          wanted red 3, green 0, blue 255
+          see diff.png
+  FAIL  not a picture
+        ExpectImage #1: the second is not a picture of pixels
+        ExpectImage #2: the first is not a picture of pixels
+        ExpectPixel #3: it is not a picture of pixels
+        ExpectPixel #4: (10, 0) is outside the picture of 10 x 10
+        ExpectPixel #5 (above): (0, -1) is outside the picture of 10 x 10
+        ExpectPixel #6: at (0, 0) got red 0, green 0, blue 255 but wanted red 1, green 2, blue 3
+        ExpectImage #7: got a picture of 10 x 10 but wanted 4 x 3
+        ExpectImage #8: the second is not a picture of pixels
+  ok    a snapshot is made, then compared
+        made pics/square.png
+        made pics/see through.png
+files:-1 -1 
+files: 0  0 
+  todo  a snapshot that differs (to see what it makes)
+        ExpectImageSnapshot #1:
+          not as in pics/square.png; QBTEST_UPDATE=1 keeps the new picture
+          2 of 100 pixels differ, by up to 155
+          the first is at (3, 1):
+          got    red 3, green 0, blue 255
+          wanted red 0, green 0, blue 255
+          see pics/square.diff.png
+        wrote pics/square.png again
+  ok    it is the new one now
+
+Failed:
+  tolerance
+  a picture of the difference
+  not a picture
+8 tests: 4 passed, 3 failed, 1 to do (29 checks)
+[exit Some(1)]

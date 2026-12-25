@@ -1,0 +1,38 @@
+a todo counts as failed: 0 
+  todo  a known bug (issue 12)
+        ExpectEqual #1: got 1 but wanted 2
+  todo  to be written (no checks)
+  FAIL  repaired
+        TestTodo: the test passes now, so take TestTodo out (issue 7)
+  skip  skipped and todo (y)
+  ok    passes at once
+  ok    passes on the third try
+        try 3
+        passed on try 3 of 5
+  FAIL  never passes
+        ExpectEqual #1: got 2 but wanted 9
+        failed on all 2 tries; this is the last
+  FAIL  one try
+        ExpectEqual #1: got 1 but wanted 9
+tries: 1  3  2  1 
+  skip  skipped (no network)
+  FAIL  too slow
+        TestLimit: took longer than 0.05 s
+  ok    no limit any more
+  ok    measured
+  ok    a wait of 25 ms
+  FAIL  a check in it fails
+        ExpectEqual #1: got 1 but wanted 0
+        TestBenchTime #4: there is no time called "best"
+  FAIL  counts
+        TestCount #5: there is no count called "nothing"
+
+Failed:
+  repaired
+  never passes
+  one try
+  too slow
+  a check in it fails
+  counts
+15 tests: 5 passed, 6 failed, 2 skipped, 2 to do (26 checks)
+[exit Some(1)]

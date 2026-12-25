@@ -1,0 +1,101 @@
+  ok    the same
+  FAIL  a few lines
+        ExpectLines #1 (the list):
+          4 lines differ (- wanted, + got)
+            8    "line 8"
+            9    "line 9"
+          + 10   "line 10"
+            11   "line 11"
+            12   "line 12"
+            ...
+            58   "line 58"
+            59   "line 59"
+          - 59   "บรรทัด 60"
+          + 60   "line 60"
+            61   "line 61"
+          - 61   "one more"
+            62   "line 62"
+            63   "line 63"
+  FAIL  short
+        ExpectLines #1:
+          2 lines differ (- wanted, + got)
+          - 1    "one"
+          + 1    ""
+        ExpectLines #2:
+          1 line differs (- wanted, + got)
+            1    "one"
+          + 2    ""
+        ExpectLines #3:
+          2 lines differ (- wanted, + got)
+            1    "a"
+          - 2    "b"
+          + 2    "b "
+            3    "c"
+        ExpectLines #4:
+          1 line differs (- wanted, + got)
+          + 1    "x"
+            2    "a"
+        ExpectLines #5:
+          1 line differs (- wanted, + got)
+          - 1    "x"
+            1    "a"
+  FAIL  all of them
+        ExpectLines #1:
+          200 lines differ (- wanted, + got)
+          - 1    "other 1"
+          - 2    "other 2"
+          - 3    "other 3"
+          - 4    "other 4"
+          - 5    "other 5"
+          - 6    "other 6"
+          - 7    "other 7"
+          - 8    "other 8"
+          - 9    "other 9"
+          - 10   "other 10"
+          - ... 90 more
+          + 1    "line 1"
+          + 2    "line 2"
+          + 3    "line 3"
+          + 4    "line 4"
+          + 5    "line 5"
+          + 6    "line 6"
+          + 7    "line 7"
+          + 8    "line 8"
+          + 9    "line 9"
+          + 10   "line 10"
+          + ... 90 more
+            101  ""
+  FAIL  too long for the best answer
+        ExpectLines #1:
+          4200 lines differ (- wanted, + got)
+          - 1    "g"
+          - 2    "g"
+          - 3    "g"
+          - 4    "g"
+          - 5    "g"
+          - 6    "g"
+          - 7    "g"
+          - 8    "g"
+          - 9    "g"
+          - 10   "g"
+          - ... 2090 more
+          + 1    "f"
+          + 2    "f"
+          + 3    "f"
+          + 4    "f"
+          + 5    "f"
+          + 6    "f"
+          + 7    "f"
+          + 8    "f"
+          + 9    "f"
+          + 10   "f"
+          + ... 2090 more
+            2101 ""
+
+Failed:
+  a few lines
+  short
+  all of them
+  too long for the best answer
+5 tests: 1 passed, 4 failed (11 checks)
+[exit Some(1)]

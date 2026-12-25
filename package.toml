@@ -1,13 +1,25 @@
 [package]
 name = "qbtest"
-version = "0.1.1"
+version = "1.0.0"
 description = "Unit tests for QBNex programs and packages as plain BASIC statements: checks for numbers, text, files and errors, a summary, exit codes for CI, and TAP output"
 license = "MIT"
 repository = "https://github.com/thirawat27/qbtest"
 homepage = "https://github.com/thirawat27/qbtest"
 keywords = ["test", "testing", "unit-test", "tap", "ci"]
-qbnex = ">=2.6.2"
+qbnex = ">=2.7.0"
 abi = 1
 
 [modules]
 qbtest = "bas/qbtest.bas"
+qbtest_all = "bas/qbtest_all.bas"
+qbtest_checks = "bas/qbtest_checks.bas"
+qbtest_files = "bas/qbtest_files.bas"
+qbtest_image = "bas/qbtest_image.bas"
+qbtest_json = "bas/qbtest_json.bas"
+qbtest_loops = "bas/qbtest_loops.bas"
+qbtest_mock = "bas/qbtest_mock.bas"
+qbtest_random = "bas/qbtest_random.bas"
+qbtest_regex = "bas/qbtest_regex.bas"
+qbtest_report = "bas/qbtest_report.bas"
+qbtest_saved = "bas/qbtest_saved.bas"
+qbtest_tools = "bas/qbtest_tools.bas"

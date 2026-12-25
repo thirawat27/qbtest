@@ -1,0 +1,47 @@
+  ok    data in its range
+  ok    the edges come
+  FAIL  small enough
+        ExpectLess #1: got 1234 but wanted less than 1234
+        fails for: AnyInteger 1234
+        (run 1 of 100, then made simpler 13 times; QBTEST_SEED=2026 gives the same)
+  FAIL  not below
+        ExpectGreater #1: got -77 but wanted more than -77
+        fails for: AnyInteger -77
+        (run 32 of 100, then made simpler 11 times; QBTEST_SEED=2026 gives the same)
+  FAIL  no ก in it
+        ExpectNotContains #1: "ก" contains "ก" at byte 1
+        fails for: AnyText "ก", AnyInteger 1
+        (run 16 of 100, then made simpler 8 times; QBTEST_SEED=2026 gives the same)
+  FAIL  two numbers
+        ExpectLess #1 (their sum): got 50 but wanted less than 50
+        fails for: AnyNumber 50, AnyNumber 0
+        (run 1 of 100, then made simpler 4 times; QBTEST_SEED=2026 gives the same)
+  FAIL  a list
+        ExpectLess #1: got 100 but wanted less than 100
+        fails for: AnyInteger 1, AnyInteger 100
+        (run 1 of 100, then made simpler 7 times; QBTEST_SEED=2026 gives the same)
+  FAIL  always wrong
+        Fail #1: no data
+        fails without random data
+        (run 1 of 100)
+  skip  skipped (later)
+  FAIL  left early
+        Fail #1: three
+        random data: QBTEST_SEED=2026 gives the same
+  ok    the same data for the same seed (no checks)
+  ok    the same data for the same seed
+  FAIL  the same data for the same seed
+        Fail #2: a test with random data
+        random data: QBTEST_SEED=2027 gives the same
+
+Failed:
+  small enough
+  not below
+  no ก in it
+  two numbers
+  a list
+  always wrong
+  left early
+  the same data for the same seed
+13 tests: 4 passed, 8 failed, 1 skipped (3360 checks)
+[exit Some(1)]

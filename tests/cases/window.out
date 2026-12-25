@@ -1,0 +1,8 @@
+
+Window
+  ok    Window > draws on the page
+  ok    Window > _DEST is kept
+        a note
+  ok    (before the first Test)
+
+3 tests: 3 passed (4 checks)

@@ -1,0 +1,30 @@
+  ok    the first run
+        made snapshots/bill.txt
+  ok    the same
+  FAIL  a difference
+        ExpectSnapshot #1 (the bill):
+          not as in snapshots/bill.txt; QBTEST_UPDATE=1 keeps the new text
+          2 lines differ (- wanted, + got)
+            1    "tea 10"
+          - 2    "ชา 20"
+          + 2    "ชา 25"
+            3    ""
+  FAIL  a new one in CI
+        ExpectSnapshot #1: there is no file "snapshots/new.txt"; QBTEST_UPDATE=1 makes it
+  FAIL  names
+        ExpectSnapshot #1: "../x" cannot be the name of a file
+        ExpectSnapshot #2: "" cannot be the name of a file
+        ExpectSnapshot #3: "a:b" cannot be the name of a file
+  ok    updated
+        wrote snapshots/bill.txt again
+  skip  skipped tests write nothing (later)
+  FAIL  wanted
+        ExpectSnapshot #2: cannot write "no/such/folder/bill.txt"
+
+Failed:
+  a difference
+  a new one in CI
+  names
+  wanted
+8 tests: 3 passed, 4 failed, 1 skipped (14 checks), 1 left out by QBTEST_FILTER=wanted
+[exit Some(1)]

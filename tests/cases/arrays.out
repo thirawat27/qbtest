@@ -1,0 +1,55 @@
+  ok    numbers pass
+  FAIL  numbers fail
+        ExpectNumbers #1 (scores):
+          number 2 of 3: got 20 but wanted 21; 2 differ
+          got    10, 20, 30
+          wanted 10, 21, 31
+        ExpectNumbers #2:
+          got 3 numbers but wanted 2
+          got    10, 20, 30
+          wanted 10, 20
+        ExpectNumbers #3:
+          got 3 numbers but wanted 4
+          number 1 of 3: got 10 but wanted 11
+          got    10, 20, 30
+          wanted 11, 20, 30, 40
+        ExpectNumbers #4:
+          got 3 numbers but wanted 0
+          got    10, 20, 30
+          wanted none
+        ExpectNumbers #5: "x" in the list is not a number
+        ExpectNumbers #6:
+          number 3 of 3: got 30 but wanted 33 (+/- 2)
+          got    10, 20, 30
+          wanted 10, 20, 33
+        ExpectNumbers #7: it needs _MEM of an array of numbers
+  FAIL  sorted
+        ExpectSorted #4 (equal): not in order (strictly up): number 2 of 3 is 10, after 10
+        ExpectSorted #6: not in order (strictly down): number 2 of 3 is 10, after 10
+        ExpectSorted #7: not in order (up): number 3 of 3 is 5, after 10
+        ExpectSorted #8: there is no order called "sideways"
+  ok    texts pass
+  FAIL  texts fail
+        ExpectTexts #1:
+          text 2 of 3 (element 2):
+          got    "ข้าว"
+          wanted "ข้าง"
+          they differ at byte 12; 2 texts differ
+        ExpectTexts #2: got 3 texts but wanted 2; the first too many is "Cy"
+        ExpectTexts #3: got 3 texts but wanted 4; the first missing is "Dan"
+        ExpectTexts #4:
+          got 3 texts but wanted 1
+          text 1 of 3 (element 1):
+          got    "Ann"
+          wanted ""
+          they differ at byte 1
+        ExpectTextsSorted #5: not in order (up): element 3 is "Cy", after "ข้าว"
+        ExpectTextsSorted #7: not in order (strictly up): element 2 is "Ann", after "Ann"
+        ExpectTextsSorted #8: not in order (down): element 3 is "Cy", after "Ann"
+
+Failed:
+  numbers fail
+  sorted
+  texts fail
+5 tests: 2 passed, 3 failed (35 checks)
+[exit Some(1)]

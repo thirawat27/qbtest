@@ -1,0 +1,31 @@
+  ok    numbers pass
+  ok    texts pass
+  FAIL  numbers fail
+        ExpectGreater #1 (same): got 1 but wanted more than 1
+        ExpectLess #2: got 2 but wanted less than 1
+        ExpectPercent #3: got 106 but wanted 100 (+/- 5%); it is 6.00% off
+        ExpectPercent #4 (of nothing): got 1 but wanted 0 (+/- 50%)
+  FAIL  texts fail
+        ExpectOneOf #1 (colour): got "re" but wanted one of "red|green"
+        ExpectOneOf #2: got "red|green" but wanted one of "red|green|blue"
+        ExpectEmpty #3: got "ก\n" but wanted nothing
+        ExpectNotEmpty #4: the text is empty
+        ExpectNotContains #5: "abc" contains "bc" at byte 2
+        ExpectNotContains #6: "abc" contains "" at byte 1
+        ExpectCount #7 (letters): "a" is there 3 times but wanted twice, in "banana"
+        ExpectCount #8: "x" is there 0 times but wanted once, in "banana"
+        ExpectTextLoose #9:
+          got    "Hello  World"
+          wanted "hello there"
+          ignoring case space, they differ at "world" and "there"
+        ExpectTextLoose #10:
+          got    "Hello"
+          wanted "hello"
+          ignoring space, they differ at "Hello" and "hello"
+        ExpectTextLoose #11: ignore can be "case" and "space", not "colour"
+
+Failed:
+  numbers fail
+  texts fail
+4 tests: 2 passed, 2 failed (35 checks)
+[exit Some(1)]

@@ -1,0 +1,41 @@
+  ok    adds 2 and 3
+  ok    adds -1 and 1
+  FAIL  adds 1e2 and .5
+        ExpectEqual #1: got 100.5 but wanted 100
+  FAIL  all in one test
+        ExpectEqual #3 (sum) with row 3 (a = 1e2, b = .5, sum = 100): got 100.5 but wanted 100
+        ExpectEqual #4 (after the loop): got 1 but wanted 2
+  ok    the size of [ก|ข]
+  ok    the size of [ x ]
+  ok    the size of [C:\temp]
+  ok    the size of []
+  FAIL  mistakes in a table
+        TestCell #1: there is no row: TestNext goes to the first one
+        TestRow #2: "1 | 2 | 3" has 3 cells but the table has 2 columns
+        TestCell #3 with row 1 (n = one): the table has no column "m"
+        TestCellNumber #4 with row 1 (n = one): "one" in column "n" is not a number
+  FAIL  a table in a file
+        ExpectNotText #4 with row 2 (n = ก, twice = 7): got "ก", which it should not be
+        TestTableFile #5: cannot read "nowhere.txt"
+  FAIL  TestWith
+        ExpectNotEqual #2 (the round) with i = 2: got 2, which it should not be
+  FAIL  it ends with the test
+        ExpectEqual #1: got 1 but wanted 2
+run 1
+  ok    a database
+
+Network
+  ok    Network > one
+  ok    Network > row 1
+  ok    Network > row 2
+  ok    no tags
+
+Failed:
+  adds 1e2 and .5
+  all in one test
+  mistakes in a table
+  a table in a file
+  TestWith
+  it ends with the test
+17 tests: 11 passed, 6 failed (29 checks), 7 left out by QBTEST_FILTER=tags and QBTEST_TAGS=-slow
+[exit Some(1)]

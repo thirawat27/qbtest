@@ -1,0 +1,75 @@
+
+Cart <&> "ตะกร้า"
+  ok    Cart <&> "ตะกร้า" > good
+        a note & more
+  FAIL  Cart <&> "ตะกร้า" > bad	�\
+        ExpectText #1:
+          got    "a<b\n"
+          wanted "]]>"
+          they differ at byte 1
+        ExpectEqual #2 (): got 1 but wanted 2
+  skip  left out (no "net")
+
+Cart <&> "ตะกร้า"
+  todo  Cart <&> "ตะกร้า" > later (issue 1)
+        Fail #1: yet
+  ok    nothing (no checks)
+
+Failed:
+  Cart <&> "ตะกร้า" > bad	�\
+5 tests: 2 passed, 1 failed, 1 skipped, 1 to do (4 checks)
+== qbtest_r.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="qbtest" tests="5" failures="1" errors="0" skipped="2" assertions="4">
+  <testsuite name="Cart &lt;&amp;&gt; &quot;ตะกร้า&quot;" tests="3" failures="1" errors="0" skipped="1" assertions="4">
+    <testcase name="good" classname="Cart &lt;&amp;&gt; &quot;ตะกร้า&quot;" assertions="1">
+      <system-out>a note &amp; more</system-out>
+    </testcase>
+    <testcase name="bad&#9;\x01�\" classname="Cart &lt;&amp;&gt; &quot;ตะกร้า&quot;" assertions="2">
+      <failure type="failure" message="ExpectText #1:&#10;  got    &quot;a&lt;b\n&quot;&#10;  wanted &quot;]]&gt;&quot;&#10;  they differ at byte 1&#10;ExpectEqual #2 (\x1B): got 1 but wanted 2"/>
+    </testcase>
+    <testcase name="later" classname="Cart &lt;&amp;&gt; &quot;ตะกร้า&quot;" assertions="1">
+      <skipped message="to do: issue 1"/>
+    </testcase>
+  </testsuite>
+  <testsuite name="tests" tests="2" failures="0" errors="0" skipped="1" assertions="0">
+    <testcase name="left out" classname="tests" assertions="0">
+      <skipped message="no &quot;net&quot;"/>
+    </testcase>
+    <testcase name="nothing" classname="tests" assertions="0">
+    </testcase>
+  </testsuite>
+</testsuites>
+== qbtest_r.json
+{
+  "summary": {"tests": 5, "passed": 2, "failed": 1, "skipped": 1, "todo": 1, "leftOut": 0, "checks": 4},
+  "tests": [
+    {"name": "good", "group": "Cart <&> \"ตะกร้า\"", "status": "passed", "reason": "", "checks": 1, "output": "a note & more"},
+    {"name": "bad\u0009\u0001�\\", "group": "Cart <&> \"ตะกร้า\"", "status": "failed", "reason": "", "checks": 2, "output": "ExpectText #1:\u000A  got    \"a<b\\n\"\u000A  wanted \"]]>\"\u000A  they differ at byte 1\u000AExpectEqual #2 (\u001B): got 1 but wanted 2"},
+    {"name": "left out", "group": "", "status": "skipped", "reason": "no \"net\"", "checks": 0, "output": ""},
+    {"name": "later", "group": "Cart <&> \"ตะกร้า\"", "status": "todo", "reason": "issue 1", "checks": 1, "output": "Fail #1: yet"},
+    {"name": "nothing", "group": "", "status": "passed", "reason": "", "checks": 0, "output": ""}
+  ]
+}
+== qbtest_r.tap
+TAP version 13
+ok 1 - Cart <&> "ตะกร้า" > good
+# a note & more
+not ok 2 - Cart <&> "ตะกร้า" > bad	�\\
+# ExpectText #1:
+# got    "a<b\n"
+# wanted "]]>"
+# they differ at byte 1
+# ExpectEqual #2 (): got 1 but wanted 2
+ok 3 - left out # SKIP no "net"
+not ok 4 - Cart <&> "ตะกร้า" > later # TODO issue 1
+# Fail #1: yet
+ok 5 - nothing
+1..5
+
+Failed:
+  Cart <&> "ตะกร้า" > bad	�\
+5 tests: 2 passed, 1 failed, 1 skipped, 1 to do (4 checks)
+No report in "no/such/folder/r.xml": the file cannot be written
+No report in "r.txt": its name must end with .xml, .json or .tap
+[exit Some(1)]
