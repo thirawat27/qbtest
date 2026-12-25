@@ -49,17 +49,18 @@ Test "calls that were not made"
     ExpectCalledWith "SendFax", "a"
 
 Test "programs"
-    IF INSTR(_OS$, "WIN") THEN also$ = " & " ELSE also$ = "; "
+    ' (sort of macOS orders Thai by its locale, so there it is told to go by the bytes)
+    IF INSTR(_OS$, "WIN") THEN also$ = " & ": sort$ = "sort" ELSE also$ = "; ": sort$ = "LC_ALL=C sort"
     TestRun "echo one" + also$ + "echo two 1>&2" + also$ + "exit 3"
     ExpectContains TestRunOutput, "one"
     ExpectNotContains TestRunOutput, "two"
     ExpectContains TestRunErrors, "two"
     ExpectEqual TestRunCode, 3
     ExpectBetween TestRunTime, 0, 20
-    TestRun "sort", "ข" + CHR$(10) + "ก" + CHR$(10)
+    TestRun sort$, "ข" + CHR$(10) + "ก" + CHR$(10)
     ExpectLines TestRunOutput, "ก" + CHR$(10) + "ข" + CHR$(10)
     ExpectEqual TestRunCode, 0
-    TestRun "sort" ' nothing typed: it ends at once
+    TestRun sort$ ' nothing typed: it ends at once
     ExpectEmpty TestRunOutput
     TestRun "no-such-program-here"
     ExpectNotEqual TestRunCode, 0
