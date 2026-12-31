@@ -78,6 +78,10 @@ qb run money_test.bas
 [examples/tour_test.bas](examples/tour_test.bas) shows the rest: a table of cases, random data,
 a clock of its own, files that go away, calls that are written down, and measuring speed.
 
+[examples/text_test.bas](examples/text_test.bas) tests functions that make text, with random text and a
+long result that is kept in a file, and [examples/picture_test.bas](examples/picture_test.bas) tests drawing
+and arrays, without a window.
+
 [examples/invoice_test.bas](examples/invoice_test.bas) tests code that uses other packages. It needs
 them too: `qbit install siamtext codemark clockwork`. qbtest itself uses no package, and works beside
 all of them: `TestClock` also sets the day for `ThaiToday$` of siamtext and the jobs of clockwork.

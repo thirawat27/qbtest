@@ -76,6 +76,9 @@ qb run money_test.bas
 ส่วน [examples/tour_test.bas](examples/tour_test.bas) แสดงความสามารถที่เหลือ ทั้งตารางกรณีทดสอบ ข้อมูลสุ่ม
 นาฬิกาจำลอง ไฟล์ที่ลบตัวเองเมื่อจบเทสต์ การจดการเรียกใช้ และการวัดความเร็ว
 
+[examples/text_test.bas](examples/text_test.bas) ทดสอบฟังก์ชันที่สร้างข้อความ ด้วยข้อความสุ่มและผลยาว ๆ ที่เก็บไว้ในไฟล์
+และ [examples/picture_test.bas](examples/picture_test.bas) ทดสอบโค้ดวาดภาพกับอาร์เรย์โดยไม่เปิดหน้าต่าง
+
 [examples/invoice_test.bas](examples/invoice_test.bas) ทดสอบโค้ดที่ใช้ package อื่นร่วมด้วย จึงต้องติดตั้งเพิ่ม
 `qbit install siamtext codemark clockwork` ตัว qbtest เองไม่ต้องพึ่ง package ใด และใช้คู่กับ package อื่นได้
 เช่น `TestClock` ตั้งวันให้ `ThaiToday$` ของ siamtext และงานตามเวลาของ clockwork ด้วย
